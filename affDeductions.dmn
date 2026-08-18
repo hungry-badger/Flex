@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="Definitions_clean" name="DeductionsDRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.28.0">
+  <decision id="Decision_pension" name="Pension" camunda:historyTimeToLive="P1D">
+    <variable name="pension" typeRef="double" />
+    <literalExpression>
+      <text>floor(incomeUsed.incomeUsed.grossMonthlyIncome * 0.1 + 0.5)</text>
+    </literalExpression>
+  </decision>
+  <decision id="Decision_medicalAid" name="Medical Aid" camunda:historyTimeToLive="P1D">
+    <variable name="medicalAid" typeRef="double" />
+    <literalExpression>
+      <text>floor(incomeUsed.incomeUsed.grossMonthlyIncome * 0.05 + 0.5)</text>
+    </literalExpression>
+  </decision>
+  <decision id="Decision_tax" name="Tax" camunda:historyTimeToLive="P1D">
+    <variable name="tax" typeRef="double" />
+    <literalExpression>
+      <text>0</text>
+    </literalExpression>
+  </decision>
+  <decision id="Decision_deductions" name="Deductions" camunda:historyTimeToLive="P1D">
+    <variable id="InformationItem_1obfyk6" name="deductions" />
+    <informationRequirement id="InformationRequirement_0j1xg7f">
+      <requiredDecision href="#Decision_pension" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_04dlo6j">
+      <requiredDecision href="#Decision_medicalAid" />
+    </informationRequirement>
+    <informationRequirement id="InformationRequirement_0k6thvy">
+      <requiredDecision href="#Decision_tax" />
+    </informationRequirement>
+    <literalExpression id="LiteralExpression_1wb1ltc">
+      <text>{
+  pension: pension,
+  medicalAid: medicalAid,
+  tax: tax
+}
+</text>
+    </literalExpression>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="DMNDiagram_1wxpv9i">
+      <dmndi:DMNShape id="DMNShape_1slpo4t" dmnElementRef="Decision_pension">
+        <dc:Bounds height="80" width="180" x="200" y="200" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1wauymw" dmnElementRef="Decision_medicalAid">
+        <dc:Bounds height="80" width="180" x="420" y="200" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1n3g0c7" dmnElementRef="Decision_tax">
+        <dc:Bounds height="80" width="180" x="640" y="200" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="DMNShape_1uu92do" dmnElementRef="Decision_deductions">
+        <dc:Bounds height="80" width="180" x="420" y="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="DMNEdge_11gvcvm" dmnElementRef="InformationRequirement_0j1xg7f">
+        <di:waypoint x="290" y="200" />
+        <di:waypoint x="465" y="180" />
+        <di:waypoint x="465" y="160" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_16ypw5h" dmnElementRef="InformationRequirement_04dlo6j">
+        <di:waypoint x="510" y="200" />
+        <di:waypoint x="510" y="180" />
+        <di:waypoint x="510" y="160" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="DMNEdge_0tqlj0i" dmnElementRef="InformationRequirement_0k6thvy">
+        <di:waypoint x="730" y="200" />
+        <di:waypoint x="555" y="180" />
+        <di:waypoint x="555" y="160" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
